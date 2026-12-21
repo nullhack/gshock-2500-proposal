@@ -43,9 +43,9 @@ A separate **red** tab labelled **Unofficial** presents the speculative concept 
 
 - Hold **D for 3 seconds** in Timekeeping to advance modes.
 - Each change turns the hand once, pauses briefly at the mode's numbered position, then shows the live reading.
-- **Modes 2–4** (AM/PM, Weekday, Moon phase) park the hand between rare updates as battery-saving modes.
+- **Modes 2–4** (AM/PM, Weekday, Moon phase) park the hand between rare updates as battery-saving modes. **Tier 1 (Modes 1–4) probably requires only a firmware update of the existing watch**: the idle seconds hand becomes much more useful while the battery-saving behaviour remains almost intact.
 - **GMT** and **Alarm** configuration reuse the watch's existing button grammar; the alarm is audible only in the concept and requires new hardware.
-- The formal technical rationale, feasibility tiers and open questions for Casio are in [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md).
+- The formal technical rationale, feasibility tiers and hardware requirements for Casio are in [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md).
 
 ## Accuracy and scope
 
