@@ -1509,7 +1509,7 @@
           ? `<strong>${pad(p.alarm.hour)}:${pad(p.alarm.minute)} · ON</strong> · hand at ${p.alarm.hour} h; window shows minutes ${pad(p.alarm.minute)}.`
           : `<strong>${pad(p.alarm.hour)}:${pad(p.alarm.minute)} · OFF</strong> · window shows OFF.`;
         legend = '<span>Hand = hour (24H)</span><span>Window = minutes / OFF</span><span>Sounds = piezo buzzer</span>';
-        scope = 'New hardware required: adds a piezo buzzer and driver to Module 5757 — an audible alarm cannot work on stock hardware through firmware alone. The bold 24H guide ring labels the scale; each hour is 15° (half a normal clock-hour slot). When the alarm time is reached the buzzer beeps; tap A to stop it.';
+        scope = 'New hardware required: adds a piezo buzzer and driver to Module 5757 — an audible alarm cannot work on stock hardware through firmware alone. The bold 24H guide ring labels the scale; each hour is 15° (half a normal clock-hour slot). When the alarm time is reached the buzzer beeps for about 20 seconds; tap A to stop it sooner.';
         break;
       }
       case 'battery':
@@ -1573,7 +1573,7 @@
           <span class="level-tag level-tag--hardware">Hardware required · buzzer</span>
         </span>
         <p class="proposal-live"><strong>${pad(a.hour)}:${pad(a.minute)} · ${a.enabled ? 'ON' : 'OFF'}</strong> · hand at ${a.hour} h · window ${a.enabled ? 'shows minutes' : 'shows OFF'}${s ? ` · editing ${s.label.toLowerCase()}` : ''}</p>
-        <p class="proposal-scope">When ON, the window shows the alarm minutes; the hand points to the alarm hour on the bold 24H guide ring. At the set time the added piezo buzzer sounds a repeating beep until you tap A; the dial keeps showing normal watch information. Tap A opens the three-field setup: hour → minute → on/off. <strong>Test alarm sound</strong> is a simulation helper using browser audio.</p>
+        <p class="proposal-scope">When ON, the window shows the alarm minutes; the hand points to the alarm hour on the bold 24H guide ring. At the set time the added piezo buzzer sounds a repeating beep for about 20 seconds, or until you tap A to stop it sooner; the dial keeps showing normal watch information. Tap A opens the three-field setup: hour → minute → on/off. <strong>Test alarm sound</strong> is a simulation helper using browser audio.</p>
         <div class="proposal-legend">
           <span>Hand = hour (24 h)</span><span>Window = minutes</span><span>Sounds = buzzer</span><span>Stop = tap A</span>
         </div>
@@ -1636,7 +1636,7 @@
       ],
       completion: () => ({
         title: 'Seconds mode — cycle complete.',
-        body: 'Mode 1 is the normal ticking seconds hand. Battery → Seconds wraps the seven-mode cycle: Seconds → AM / PM → Weekday → Moon phase → GMT → Alarm → Battery → Seconds. Second-hand sleep is intentionally removed, because parked modes such as AM / PM and Weekday already save energy while keeping the hand useful.',
+        body: 'Mode 1 is the normal ticking seconds hand. Alarm → Seconds wraps the seven-mode cycle: Seconds → AM / PM → Weekday → Moon phase → Battery → GMT → Alarm → Seconds. Second-hand sleep is intentionally removed, because parked modes such as AM / PM and Weekday already save energy while keeping the hand useful.',
         note: '<strong>Firmware only:</strong> Seconds, the D-hold cycle and the removal of sleep need no new hardware. Pick another mode in the grid above to open its own page.',
         next: { chapter: 'proposal', lab: 'ampm', label: 'Next mode: AM / PM' }
       }),
@@ -1893,7 +1893,7 @@
     alarm: {
       id: 'proposal-alarm', num: 'P', name: 'Proposal · Mode 7 Alarm', isProposal: true, modeId: 'alarm',
       title: 'Alarm mode — audible alarm, new hardware',
-      lede: 'Alarm mode shows the alarm hour on the bold 24H guide ring while the window shows minutes (or OFF). A proper audible alarm needs new hardware: this proposal adds a piezo buzzer and driver to Module 5757, because stock Module 5757 cannot make sound through firmware alone. At the set time the buzzer sounds a repeating beep and tap A stops it. The page starts in GMT mode at 06:58; cycle into Alarm mode and set 07:00 ON.',
+      lede: 'Alarm mode shows the alarm hour on the bold 24H guide ring while the window shows minutes (or OFF). A proper audible alarm needs new hardware: this proposal adds a piezo buzzer and driver to Module 5757, because stock Module 5757 cannot make sound through firmware alone. At the set time the buzzer sounds a repeating beep for about 20 seconds, and tapping A stops it sooner. The page starts in GMT mode at 06:58; cycle into Alarm mode and set 07:00 ON.',
       seed: { clockMs: Date.UTC(2026, 11, 21, 6, 58, 0), secondsMode: 6, gmtOffset: 0, batteryPercent: 100, alarm: { hour: 6, minute: 58, enabled: false } },
       helpers: [
         { id: 'testAlarmSound', label: 'Test alarm sound', title: 'Simulation helper: play the audible alarm beep pattern now (browser audio)' }
@@ -1998,7 +1998,7 @@
       ],
       completion: () => ({
         title: 'Alarm mode checked — 07:00 saved.',
-        body: 'The setup follows the watch’s familiar grammar: A opens and saves, D / B adjust, C moves through hour → minute → on / off, and holding C cancels. At the alarm time the added piezo buzzer sounds a repeating beep until you tap A. While it sounds, B/C/D are ignored and the dial keeps showing normal watch information. After stopping, the selected seconds-hand mode resumes.',
+        body: 'The setup follows the watch’s familiar grammar: A opens and saves, D / B adjust, C moves through hour → minute → on / off, and holding C cancels. At the alarm time the added piezo buzzer sounds a repeating beep for about 20 seconds; tapping A stops it sooner. While it sounds, B/C/D are ignored and the dial keeps showing normal watch information. After stopping, the selected seconds-hand mode resumes.',
         note: '<strong>New hardware required:</strong> an audible daily alarm needs a piezo buzzer and driver added to Module 5757. It cannot be delivered by firmware alone on stock hardware. Press <strong>Test alarm sound</strong> above (simulation only, browser audio) to hear the beep pattern, then tap A on the watch to stop it.',
         next: { chapter: 'proposal', lab: 'seconds', label: 'Back to Mode 1: Seconds' }
       }),
