@@ -1637,7 +1637,7 @@
       completion: () => ({
         title: 'Seconds mode — cycle complete.',
         body: 'Mode 1 is the normal ticking seconds hand. Alarm → Seconds wraps the seven-mode cycle: Seconds → AM / PM → Weekday → Moon phase → Battery → GMT → Alarm → Seconds. Second-hand sleep is intentionally removed, because parked modes such as AM / PM and Weekday already save energy while keeping the hand useful.',
-        note: '<strong>Firmware only:</strong> Seconds, the D-hold cycle and the removal of sleep need no new hardware. Pick another mode in the grid above to open its own page.',
+        note: '<strong>Tier 1 · firmware update:</strong> Seconds, the D-hold cycle and the removal of sleep probably require only a firmware update of the existing watch — no new hardware. Pick another mode in the grid above to open its own page.',
         next: { chapter: 'proposal', lab: 'ampm', label: 'Next mode: AM / PM' }
       }),
       completionPrompt: () => ({ tag: 'DONE', text: 'Mode 1 · Seconds is active and ticking. Pick another mode above, or continue to AM / PM.' })

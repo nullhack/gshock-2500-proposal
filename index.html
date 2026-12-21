@@ -62,7 +62,7 @@
         <p class="masthead__ref">Concept only · Not a Casio feature · Not part of Module 5757</p>
       </div>
       <h1 id="proposal-title">Multi-purpose<br><span>seconds hand</span></h1>
-      <p class="hero__lede">A design proposal for the G-SHOCK 2500 / Module 5757: replace second-hand sleep with a seven-mode seconds-hand cycle. The same small dial can show seconds, AM / PM, weekday, moon phase, a second time zone, an alarm hour and battery level. The first modes are firmware-only ideas; GMT, alarm sound and a true battery gauge would need progressively bigger changes, marked clearly below.</p>
+      <p class="hero__lede">A design proposal for the G-SHOCK 2500 / Module 5757: replace second-hand sleep with a seven-mode seconds-hand cycle. The same small dial can show seconds, AM / PM, weekday, moon phase, a second time zone, an alarm hour and battery level. Tier 1 (Seconds, AM / PM, Weekday and Moon phase) probably needs only a firmware update of the existing watch, giving the idle seconds hand much more functionality while keeping the battery-saving behaviour almost intact for Modes 2–4. GMT, alarm sound and a true battery gauge would need progressively bigger changes, marked clearly below.</p>
       <div class="masthead__legend" aria-label="Proposal capability levels">
         <div class="masthead__legend-item"><span class="level-tag level-tag--firmware">Firmware</span><span>Same movement, new logic</span></div>
         <div class="masthead__legend-item"><span class="level-tag level-tag--extended">Extended</span><span>New module program / settings</span></div>
@@ -751,15 +751,15 @@
 
       <div class="level-grid" aria-label="Capability levels">
         <article class="level-card level-card--firmware">
-          <span class="level-tag level-tag--firmware">Firmware only</span>
-          <h4>Same movement, same dial, new logic</h4>
-          <p>AM / PM, Weekday, Moon phase and the D-hold cycling can run on the existing hands, wheel, LED and buttons. Second-hand sleep is removed; parked-hand modes still save energy.</p>
+          <span class="level-tag level-tag--firmware">Tier 1 · firmware update</span>
+          <h4>Firmware update to the existing watch (probable)</h4>
+          <p>AM / PM, Weekday, Moon phase and the D-hold cycling probably require only a firmware update of the existing watch — no new movement, dial, buttons or sensors. That gives the idle seconds hand much more functionality while keeping the battery-saving behaviour almost intact for Modes 2–4: instead of sitting at 6 o’clock, the hand is parked between rare updates.</p>
           <p class="level-card__note">Moon phase is calculated by firmware from the stored calendar/time and a reference epoch using a standard lunar-phase formula with periodic corrections. No radio, app sync or calibration step is required.</p>
         </article>
         <article class="level-card level-card--extended">
           <span class="level-tag level-tag--extended">Extended firmware</span>
           <h4>New module program and stored settings</h4>
-          <p><strong>GMT</strong> needs a stored UTC offset and a setting screen. It uses the same exterior hardware, but Module 5757 is not field-updatable — treat this as a new module revision, not a user firmware download.</p>
+          <p><strong>GMT</strong> needs a stored UTC offset and a setting screen. It uses the same exterior hardware, but this likely needs a new module program; field deployment beyond a firmware-only Tier 1 change is not assumed.</p>
           <p class="level-card__note">The Alarm setup screen also uses new module logic, but the alarm itself is an audible feature that depends on the added buzzer listed under <strong>Bigger changes</strong>.</p>
         </article>
         <article class="level-card level-card--hardware">
