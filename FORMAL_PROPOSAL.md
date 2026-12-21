@@ -10,7 +10,7 @@
 | **Version** | 1.0 — engineering review draft |
 | **Status** | Unsolicited concept for feasibility discussion only |
 | **Reference product** | G-SHOCK 2500 Series (GMC-2500-1A, Module 5757) |
-| **Supporting materials** | Interactive local simulator (`index.html`), design companion [PROPOSAL.md](PROPOSAL.md), automated tests (`tests/`) |
+| **Supporting materials** | [Live interactive simulator](https://nullhack.github.io/gshock-2500-proposal/) (source and tests maintained on the repository's `gh-pages` branch) |
 
 > **Important notice.** This is an unsolicited, unofficial design proposal. It is not Casio documentation, not a product announcement, and not a commitment or request for a product decision. The author has no access to Casio schematics, firmware, internal specifications, or confidential information; all statements about Module 5757 are based only on Casio's public operation guide and the physical exterior of the watch. G-SHOCK is a trademark of Casio Computer Co., Ltd. Any technical assumptions in this document require verification by Casio engineers.
 
@@ -211,7 +211,7 @@ Prototype timing (illustrative and open to tuning): ~0.9 s full turn, ~1.3 s ind
 
 | Context | A | B | C | D |
 | --- | --- | --- | --- | --- |
-| **Timekeeping — read-only mode (M1–M5)** | Ignored | LED light | Enter Stopwatch | Hold 3 s: cycle mode |
+| **Timekeeping — read-only mode (M1–M5)** | Tap: ignored; Hold 2 s: official time setting; Hold 5 s: official alignment | LED light | Enter Stopwatch | Hold 3 s: cycle mode |
 | **Timekeeping — editable mode (M6–M7)** | Tap: open setup; Hold 2 s: official time setting; Hold 5 s: official alignment | LED light | Enter Stopwatch | Hold 3 s: cycle mode |
 | **Smart setting (GMT/alarm)** | Tap: save and return to Timekeeping | Adjust backward; hold repeats | Next field | Adjust forward; hold repeats |
 | **Smart setting (cancel)** | — | — | Hold 1 s: cancel without saving | — |
@@ -359,11 +359,10 @@ Engineering validation needed: actual current per hand step, quiescent MCU cost 
 
 ## 11. Prototype evidence and limitations
 
-An interactive reference simulator has been built to demonstrate and test the proposed behaviour:
+An interactive reference simulator demonstrates the proposed behaviour and is available at <https://nullhack.github.io/gshock-2500-proposal/>. Its source code and automated tests are maintained on the repository's `gh-pages` branch so the main branch remains focused on the written documents.
 
-- `watch-engine.js` implements the official Module 5757 state machine and an opt-in `firmware: 'proposal'` branch. Official behaviour remains unchanged when the proposal option is unused.
-- `tests/engine.test.js` (11 tests) and `tests/proposal.test.js` (13 tests) pass with `node --test tests/engine.test.js tests/proposal.test.js` — 24 tests total.
-- Proposal tests cover cycle order and wrap, transition/index pause and input locking, read-only vs editable A-tap handling, GMT offset setup and cancel, alarm setup, trigger priority and auto-stop, persistence, battery gauge mapping, and lunar-phase calculations checked against known new/full/quarter dates.
+- The simulator implements the official Module 5757 state machine and an opt-in proposal mode. Official behaviour remains unchanged when the proposal mode is unused.
+- Its 24 automated tests (11 for official Module 5757 behaviour and 13 for the proposal) cover cycle order and wrap, transition/index pause and input locking, read-only vs editable A-tap handling, GMT offset setup and cancel, alarm setup, trigger priority and auto-stop, persistence, battery gauge mapping, and lunar-phase calculations checked against known new/full/quarter dates.
 - The browser UI has been exercised in headless Chromium across all guided flows, auto-demos and responsive layouts.
 
 **What the prototype verifies:** interaction logic, state-machine consistency, display mapping and documentation clarity.
@@ -389,8 +388,7 @@ The author would welcome technical corrections, feasibility feedback or a reques
 - Casio Computer Co., Ltd., *Operation Guide, Module 5757* (published July 2026): <https://support.casio.com/global/en/wat/manual/5757_en/>
 - PDF: <https://www.casio.com/content/dam/casio/global/support/manuals/watches/pdf/57/5757/qw5757_EN.pdf>
 - G-SHOCK 2500 Series product information: <https://gshock.casio.com/us/products/analog/2500/>
-- Interactive simulator and tests: this repository (`index.html`, `watch-engine.js`, `app.js`)
-- Informal design companion: [PROPOSAL.md](PROPOSAL.md)
+- Live interactive simulator: <https://nullhack.github.io/gshock-2500-proposal/> (source and automated tests on the `gh-pages` branch)
 - Official-behaviour manual: [MANUAL.md](MANUAL.md)
 
 ---

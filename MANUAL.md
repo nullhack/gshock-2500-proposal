@@ -2,12 +2,12 @@
 
 **Module 5757 · GMC-2500-1A · Analog watch**
 
-This is an unofficial, rewritten operation manual for the G-SHOCK 2500 Series analog watch, based on Casio's *Operation Guide, Module No. 5757* (published July 2026). It covers what the four buttons do, how the watch's modes and displays behave, and how to carry out each procedure. The same material is presented interactively in `index.html`.
+This is an unofficial, rewritten operation manual for the G-SHOCK 2500 Series analog watch, based on Casio's *Operation Guide, Module No. 5757* (published July 2026). It covers what the four buttons do, how the watch's modes and displays behave, and how to carry out each procedure. The same material is presented on the [live interactive site](https://nullhack.github.io/gshock-2500-proposal/).
 
 - Official guide: <https://support.casio.com/global/en/wat/manual/5757_en/>
 - Official PDF: <https://www.casio.com/content/dam/casio/global/support/manuals/watches/pdf/57/5757/qw5757_EN.pdf>
 - G-SHOCK is a trademark of Casio Computer Co., Ltd. This manual is not affiliated with or endorsed by Casio.
-- **Unofficial proposal:** an exploratory concept (a seven-mode multi-purpose seconds hand) is kept separate from this official-behaviour manual in [PROPOSAL.md](PROPOSAL.md), the formal engineering document [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md), and the **Proposal** tab of the interactive manual. Nothing from that proposal is part of Module 5757.
+- **Unofficial proposal:** an exploratory concept (a seven-mode multi-purpose seconds hand) is kept separate from this official-behaviour manual in the formal engineering document [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md) and the **Proposal** tab of the [live interactive site](https://nullhack.github.io/gshock-2500-proposal/). Nothing from that proposal is part of Module 5757.
 
 > Throughout this manual: **tap** means press and release; **hold** means keep the button pressed for the stated time. In the interactive version, a ring around the button key fills while you hold.
 
@@ -267,7 +267,7 @@ Specifications are subject to change by Casio.
 
 ## 12. Interactive manual — sections and emulation notes
 
-The accompanying static site (`index.html`) is organised into eight sections:
+The accompanying [live interactive site](https://nullhack.github.io/gshock-2500-proposal/) is organised into eight official manual sections, plus a separate unofficial Proposal tab:
 
 1. **Timekeeping** — Timekeeping Mode and C mode navigation.
 2. **Stopwatch** — Stopwatch Mode, start/stop/resume/reset/exit.
@@ -305,5 +305,5 @@ The accompanying static site (`index.html`) is organised into eight sections:
 
 - Written from Casio's official Module 5757 Operation Guide (published July 2026).
 - Watch illustration is original SVG artwork drawn for this project after consulting official product photographs of the GMC-2500-1A. No Casio artwork or photography is bundled.
-- Typefaces: Anton, Barlow and IBM Plex Mono, self-hosted under the SIL Open Font License (see `assets/fonts/`).
+- Typefaces: Anton, Barlow and IBM Plex Mono, self-hosted under the SIL Open Font License.
 - Prototype, 2026. Unofficial; not affiliated with or endorsed by Casio.
