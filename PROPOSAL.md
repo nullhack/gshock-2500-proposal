@@ -4,7 +4,7 @@
 
 > **This is a proposal, not Casio documentation and not a feature of Module 5757.** It is an exploratory design study for a future module program or hardware revision. The official watch behaviour is documented separately in [MANUAL.md](MANUAL.md). G-SHOCK is a trademark of Casio Computer Co., Ltd.; this project is not affiliated with or endorsed by Casio.
 
-The interactive version lives in the **Proposal** tab of `index.html` (red theme, separate masthead and simulator). This document is the written brief behind that tab.
+The interactive version lives in the **Proposal** tab of `index.html` (red theme, separate masthead and simulator). This document is the informal design brief behind that tab. For the formal engineering document addressed to Casio's watch engineering team, see [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md).
 
 ---
 
@@ -235,4 +235,5 @@ A static proposal brief sits below the guided content in every proposal view, co
 
 - Official watch reference for the base behaviour: [Casio Operation Guide, Module 5757](https://support.casio.com/global/en/wat/manual/5757_en/) (published July 2026).
 - Official manual rewrite: [MANUAL.md](MANUAL.md).
+- Formal engineering proposal: [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md).
 - Status: exploratory concept for discussion. Not an official Casio feature, not a product announcement, and not validated against Casio firmware or hardware.

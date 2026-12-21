@@ -7,7 +7,7 @@ This is an unofficial, rewritten operation manual for the G-SHOCK 2500 Series an
 - Official guide: <https://support.casio.com/global/en/wat/manual/5757_en/>
 - Official PDF: <https://www.casio.com/content/dam/casio/global/support/manuals/watches/pdf/57/5757/qw5757_EN.pdf>
 - G-SHOCK is a trademark of Casio Computer Co., Ltd. This manual is not affiliated with or endorsed by Casio.
-- **Unofficial proposal:** an exploratory concept (a seven-mode multi-purpose seconds hand) is kept separate from this official-behaviour manual in [PROPOSAL.md](PROPOSAL.md) and in the **Proposal** tab of the interactive manual. Nothing from that proposal is part of Module 5757.
+- **Unofficial proposal:** an exploratory concept (a seven-mode multi-purpose seconds hand) is kept separate from this official-behaviour manual in [PROPOSAL.md](PROPOSAL.md), the formal engineering document [FORMAL_PROPOSAL.md](FORMAL_PROPOSAL.md), and the **Proposal** tab of the interactive manual. Nothing from that proposal is part of Module 5757.
 
 > Throughout this manual: **tap** means press and release; **hold** means keep the button pressed for the stated time. In the interactive version, a ring around the button key fills while you hold.
 
