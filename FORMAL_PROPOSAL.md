@@ -46,7 +46,7 @@ Hold **D for 3 seconds** in Timekeeping to advance one mode; the cycle wraps.
 | --- | --- | --- | --- | --- | --- |
 | **M1 Seconds** | Live seconds, 0–59 | Date | 1 step/second | None | 1 |
 | **M2 AM / PM** | 12 = AM, 6 = PM | Date | 2 steps/day | None | 1 · battery-saving |
-| **M3 Weekday** | 1–7 o'clock = Mon–Sun | Date | 1 step/day | None | 1 · battery-saving |
+| **M3 Weekday** | 12 = Sun, 1–6 = Mon–Sat | Date | 1 step/day | None | 1 · battery-saving |
 | **M4 Moon phase** | 12 new · 3 first quarter · 6 full · 9 last quarter (clockwise) | Date | ~2 ticks/day average | None | 1 · battery-saving |
 | **M5 Battery** | Right-half gauge: 12 = full → 6 = empty / replacement | Date | Static until level changes | None | 3 (true gauge) |
 | **M6 GMT** | Second-zone hour on 24-hour scale (15°/hour) | Date | 1 step/hour | Tap A; B/D adjust | 2 |
@@ -71,7 +71,7 @@ Illustrative prototype timing is ~0.9 s turn, ~1.3 s index pause and ~0.35 s set
 
 - **M1 Seconds:** normal running seconds; no new behaviour.
 - **M2 AM / PM:** matches the existing setting convention (seconds hand at 0 s = AM, 30 s = PM), now reused as a persistent read-only display.
-- **M3 Weekday:** ISO ordering, Monday = 1 … Sunday = 7; advances at date rollover.
+- **M3 Weekday:** Sunday = 12 (0), Monday = 1 … Saturday = 6; advances at date rollover.
 - **M4 Moon phase:** firmware computes lunar phase angle from the stored calendar/time using a standard lunar-phase formula with periodic corrections (Meeus-style solar/lunar longitude terms) rather than a fixed mean-cycle counter. No radio, app sync or calibration is required. Average motion is about 12° per day; actual speed varies with the Moon's orbit.
 - **M5 Battery:** 12 = full (100%), 3 = 50%, 6 = empty / needs replacement (0%). Simulator labels Full ≥80%, Good ≥55%, Low ≥30%, Needs replacement <30% are illustrative only. A firmware-only estimate from age/service counters would be approximate; a trustworthy gauge needs voltage sensing.
 - **M6 GMT:** 12 o'clock = 00/24 h, 3 = 06, 6 = 12, 9 = 18. Offset range is whole hours −12…+14, wrapping. Half-hour offsets and automatic DST are not included. Tap A enters offset setting; D = +1 h, B = −1 h (hold repeats); A saves, hold C 1 s cancels. The draft is previewed by the hand and is not applied until saved.
@@ -119,7 +119,7 @@ Illustrative prototype timing is ~0.9 s turn, ~1.3 s index pause and ~0.35 s set
 
 - **Battery-saving intent:** M2–M4 preserve the core benefit of second-hand sleep — the hand does not tick continuously — while still showing useful information. M1 is the baseline ticking mode. No measured current figures are claimed; actual hand-drive energy, MCU calculation duty and sleep current must be measured.
 - **24-hour legibility:** on a 12-hour dial, 00 and 12 both map to 12 o'clock, and 06/18 both map to 3/9 o'clock. The simulator's labelled 24H guide ring is documentation UI; production would rely on printed markers and the operation manual unless a dial change is chosen.
-- **Ambiguity:** 1–7 o'clock is used both for the transient mode index and live weekday readings. The entry pause and readout identify the mode number; the manual must teach the distinction.
+- **Ambiguity:** 1–6 o'clock is used both for the transient mode index (1–7) and live weekday readings (Mon–Sat; Sunday = 12). The entry pause and readout identify the mode number; the manual must teach the distinction.
 - **Window strings:** current letter/dot codes (`ST`, `HS`, `G`, dots) differ from multi-character strings such as `OFF`, `ON`, `+5` or `−3`. Confirm whether the existing wheel and driver can produce them before relying on Tier 2 UI.
 
 ### 4.3 Points to validate on Casio hardware
