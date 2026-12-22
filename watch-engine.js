@@ -149,8 +149,8 @@
   }
 
   function weekdayNumber(weekday) {
-    // Monday = 1 ... Sunday = 7 (ISO ordering).
-    return ((weekday + 6) % 7) + 1;
+    // Sunday = 0 (12 o'clock), Monday = 1 ... Saturday = 6.
+    return weekday;
   }
 
   function batteryInfo(percent) {

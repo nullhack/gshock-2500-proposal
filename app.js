@@ -60,6 +60,9 @@
   function fmtDate(p, withWeekday) {
     return `${withWeekday ? weekdayOf(p) + ', ' : ''}${p.day} ${MONTHS_SHORT[p.month - 1]} ${p.year}`;
   }
+  function weekdayClock(n) {
+    return n === 0 ? 12 : n;
+  }
   function signed(n) {
     return (n > 0 ? '+' : '') + n;
   }
@@ -494,7 +497,7 @@
       case 'weekday':
         value = p.weekdayName;
         date = `${fmtTime24(clock)} · ${fmtDate(clock, true)}`;
-        note = `Battery-saving · 1 step a day · ${p.weekdayNumber} = ${p.weekdayName} at ${p.weekdayNumber} o’clock`;
+        note = `Battery-saving · 1 step a day · ${p.weekdayName} = ${weekdayClock(p.weekdayNumber)} o’clock (${p.weekdayNumber})`;
         break;
       case 'moon':
         value = p.moon.phaseName;
@@ -1476,12 +1479,15 @@
         scope = 'Firmware only. Reuses the exact AM / PM positions the official setting screen already uses. The hand moves only at noon and midnight.';
         break;
       case 'weekday': {
-        const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        legend = names.map((n, i) =>
-          `<span class="wd-cell${p.weekdayNumber === i + 1 ? ' is-on' : ''}">${n}<b>${i + 1}</b></span>`
+        const days = [
+          ['Sun', 0, '0/12'], ['Mon', 1, '1'], ['Tue', 2, '2'], ['Wed', 3, '3'],
+          ['Thu', 4, '4'], ['Fri', 5, '5'], ['Sat', 6, '6']
+        ];
+        legend = days.map(([n, num, pos]) =>
+          `<span class="wd-cell${p.weekdayNumber === num ? ' is-on' : ''}">${n}<b>${pos}</b></span>`
         ).join('');
-        live = `<strong>${p.weekdayName}</strong> · hand at <strong>${p.weekdayNumber} o’clock</strong> (${p.weekdayNumber}).`;
-        scope = 'Firmware only. Monday = 1 … Sunday = 7. The hand steps once a day at the date change.';
+        live = `<strong>${p.weekdayName}</strong> · hand at <strong>${weekdayClock(p.weekdayNumber)} o’clock</strong> (${p.weekdayNumber}).`;
+        scope = 'Firmware only. Sunday = 12 (0), Monday = 1 … Saturday = 6. The hand steps once a day at the date change.';
         break;
       }
       case 'moon': {
@@ -1682,7 +1688,7 @@
     weekday: {
       id: 'proposal-weekday', num: 'P', name: 'Proposal · Mode 3 Weekday', isProposal: true, modeId: 'weekday',
       title: 'Weekday mode',
-      lede: 'Weekday mode points the seconds hand at a clock position from 1 to 7: Monday = 1, Tuesday = 2 … Sunday = 7. The hand parks for almost the whole day and steps once at the date change. The calendar already tracks the weekday internally, so this is firmware only.',
+      lede: 'Weekday mode points the seconds hand at a clock position: Sunday = 12 (0), Monday = 1, Tuesday = 2 … Saturday = 6. The hand parks for almost the whole day and steps once at the date change. The calendar already tracks the weekday internally, so this is firmware only.',
       seed: { clockMs: Date.UTC(2026, 11, 21, 10, 8, 30), secondsMode: 2, gmtOffset: 0, batteryPercent: 100, alarm: { hour: 7, minute: 0, enabled: false } },
       steps: [
         cycleEntryStep(3, 'weekday', 'AM / PM', 2),
@@ -1705,13 +1711,14 @@
       ],
       completion: () => ({
         title: 'Weekday mode checked.',
-        body: 'Clock positions 1–7 map to Monday–Sunday. The hand moves once per day, saving the second-hand motor for the other 23 hours while still telling you the day. The watch’s calendar already knows the weekday, so no hardware change is involved.',
-        note: 'Design choice shown here: Monday = 1 … Sunday = 7 (ISO ordering). Modes 2–4 are the proposal’s battery-saving group: the hand is parked between updates. +1 day is a simulation helper, not a watch control.',
+        body: 'Clock positions 12 and 1–6 map to Sunday–Saturday: Sunday = 12 (0), Monday = 1 … Saturday = 6. The hand moves once per day, saving the second-hand motor for the other 23 hours while still telling you the day. The watch’s calendar already knows the weekday, so no hardware change is involved.',
+        note: 'Design choice shown here: Sunday = 12 (0), Monday = 1 … Saturday = 6. Modes 2–4 are the proposal’s battery-saving group: the hand is parked between updates. +1 day is a simulation helper, not a watch control.',
         next: { chapter: 'proposal', lab: 'moon', label: 'Next mode: Moon phase' }
       }),
       completionPrompt: (d) => {
         const p = d.proposal;
-        return { tag: 'DONE', text: `Weekday mode shows ${p ? p.weekdayName : 'today'} at ${p ? p.weekdayNumber : '1'} o’clock. Pick another mode above, or continue to Moon phase.` };
+        const n = p ? p.weekdayNumber : 1;
+        return { tag: 'DONE', text: `Weekday mode shows ${p ? p.weekdayName : 'today'} at ${weekdayClock(n)} o’clock (${n}). Pick another mode above, or continue to Moon phase.` };
       }
     },
 
@@ -2052,7 +2059,7 @@
     const desc = {
       seconds: 'Live seconds · no setup',
       ampm: '12 AM · 6 PM · no setup',
-      weekday: '1–7 Mon–Sun · no setup',
+      weekday: '12 Sun · 1–6 Mon–Sat · no setup',
       moon: 'Calculated phase · no setup',
       battery: '12 full · 6 empty · no setup',
       gmt: '24 h · Tap A to set',

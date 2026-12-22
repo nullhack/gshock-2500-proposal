@@ -94,10 +94,20 @@ test('Proposal: AM/PM, Weekday and Moon phase hand positions', () => {
   assert.equal(d.proposal.weekdayName, 'Monday');
   assert.equal(d.proposal.weekdayNumber, 1);
   assert.equal(Math.round(d.hands.second), 30);
-  assert.equal(weekdayNumber(0), 7); // Sunday
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(weekdayNumber), [0, 1, 2, 3, 4, 5, 6]);
   d = wd.advance(24 * 3600 * 1000);
   assert.equal(d.proposal.weekdayName, 'Tuesday');
   assert.equal(Math.round(d.hands.second), 60);
+  const sun = makeProposal({ year: 2026, month: 12, day: 27, hour: 10, minute: 8, second: 30 }, { secondsMode: 3 });
+  d = sun.advance(0);
+  assert.equal(d.proposal.weekdayName, 'Sunday');
+  assert.equal(d.proposal.weekdayNumber, 0);
+  assert.equal(Math.round(d.hands.second), 0); // 12 o'clock
+  const sat = makeProposal({ year: 2026, month: 12, day: 26, hour: 10, minute: 8, second: 30 }, { secondsMode: 3 });
+  d = sat.advance(0);
+  assert.equal(d.proposal.weekdayName, 'Saturday');
+  assert.equal(d.proposal.weekdayNumber, 6);
+  assert.equal(Math.round(d.hands.second), 180); // 6 o'clock
 
   const moon = makeProposal({ year: 2026, month: 12, day: 21, hour: 10, minute: 8, second: 30 }, { secondsMode: 4 });
   d = moon.advance(0);
@@ -294,7 +304,7 @@ test('Proposal: selected mode persists through Stopwatch and official setting; h
   const dayBefore = engine.getDisplay().proposal.weekdayNumber;
   engine.advanceSimulatedTime(24 * 3600 * 1000);
   d = advance(5);
-  assert.equal(d.proposal.weekdayNumber, (dayBefore % 7) + 1);
+  assert.equal(d.proposal.weekdayNumber, (dayBefore + 1) % 7);
 
   // Battery drain helper clamps
   engine.setBatteryPercent(20);
